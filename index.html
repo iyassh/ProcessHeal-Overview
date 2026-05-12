@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcessHeal — Project Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-soft: #fafaf7;
+  --bg-blue: #f0f7ff;
+  --bg-pale-blue: #e7f1ff;
+  --bg-yellow: #fff7d6;
+  --bg-warn: #fef3c7;
+  --bg-rose: #fef2f7;
+  --bg-mint: #ecfdf5;
+  --bg-mute: #f4f4f5;
+  --text: #18181b;
+  --text-soft: #3f3f46;
+  --text-muted: #71717a;
+  --text-light: #a1a1aa;
+  --accent: #1e40af;
+  --accent-soft: #3b82f6;
+  --accent-pale: #dbeafe;
+  --burgundy: #831843;
+  --gold: #b45309;
+  --green: #047857;
+  --red: #dc2626;
+  --line: #e4e4e7;
+  --line-soft: #f4f4f5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px; line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(30,64,175,.2); }
+a:hover { border-bottom-color: var(--accent); }
+code, kbd { font-family: 'JetBrains Mono', monospace; font-size: .9em; background: var(--bg-mute); padding: 1px 5px; border-radius: 3px; }
+
+header.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 32px;
+}
+header.topbar .inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; gap: 24px;
+}
+header.topbar .brand {
+  font-family: 'Source Serif 4', serif;
+  font-weight: 700; font-size: 18px;
+  color: var(--text); border: none;
+}
+header.topbar .brand .dot { color: var(--accent); }
+header.topbar nav { display: flex; gap: 4px; flex-wrap: wrap; overflow-x: auto; }
+header.topbar nav a {
+  font-size: 13px; color: var(--text-muted); padding: 5px 10px;
+  border-radius: 5px; border: none; white-space: nowrap;
+}
+header.topbar nav a:hover { background: var(--bg-soft); color: var(--text); }
+
+section.hero {
+  padding: 84px 32px 64px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-blue) 100%);
+  border-bottom: 1px solid var(--line);
+}
+section.hero .inner { max-width: 900px; margin: 0 auto; }
+section.hero .kicker {
+  font-size: 12px; color: var(--text-muted);
+  letter-spacing: .12em; text-transform: uppercase;
+  margin-bottom: 18px; font-weight: 600;
+}
+section.hero h1 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 48px; line-height: 1.15; letter-spacing: -0.02em;
+  font-weight: 700; margin: 0 0 22px;
+}
+section.hero .lede {
+  font-size: 19px; line-height: 1.6; color: var(--text-soft);
+  max-width: 760px; margin-bottom: 32px;
+}
+section.hero .stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+section.hero .stats .stat .v {
+  font-family: 'Source Serif 4', serif;
+  font-size: 32px; font-weight: 700; color: var(--accent);
+  line-height: 1.1;
+}
+section.hero .stats .stat .v.green { color: var(--green); }
+section.hero .stats .stat .v.gold { color: var(--gold); }
+section.hero .stats .stat .l {
+  font-size: 12px; color: var(--text-muted);
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-top: 4px; line-height: 1.3;
+}
+
+main { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+
+section.story {
+  padding: 80px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+section.story:last-of-type { border-bottom: none; }
+section.story.alt { background: var(--bg-soft); margin: 0 -32px; padding: 80px 32px 56px; border-bottom: 1px solid var(--line); }
+
+section.story .section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500;
+  color: var(--accent); margin-bottom: 12px;
+  letter-spacing: .04em;
+}
+section.story h2 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 34px; line-height: 1.2; font-weight: 700;
+  letter-spacing: -0.01em; margin: 0 0 16px;
+}
+section.story .deck {
+  font-size: 18px; line-height: 1.6; color: var(--text-soft);
+  margin-bottom: 32px; max-width: 740px;
+}
+section.story h3 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 22px; font-weight: 600; line-height: 1.3;
+  margin: 40px 0 12px;
+  letter-spacing: -0.005em;
+}
+section.story h4 {
+  font-size: 17px; font-weight: 600; line-height: 1.4;
+  margin: 28px 0 10px;
+  color: var(--text);
+}
+section.story p { margin: 0 0 18px; color: var(--text); }
+
+mark {
+  background: var(--bg-yellow);
+  color: var(--text);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+mark.key {
+  background: linear-gradient(180deg, transparent 55%, var(--bg-yellow) 55%);
+  padding: 0 2px;
+  border-radius: 0;
+}
+strong.key {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.takeaway {
+  margin: 32px 0 28px;
+  padding: 18px 24px;
+  background: linear-gradient(90deg, var(--bg-blue) 0%, transparent 100%);
+  border-left: 5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+.takeaway::before {
+  content: '★ Key takeaway';
+  display: block;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 8px;
+}
+.takeaway p {
+  margin: 0;
+  font-size: 17px; line-height: 1.6;
+  color: var(--text); font-weight: 500;
+}
+.takeaway p strong { color: var(--accent); }
+
+.callout {
+  background: var(--bg-blue);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 28px 0;
+  font-size: 16px;
+}
+.callout.warn { background: var(--bg-warn); border-left-color: var(--gold); }
+.callout.green { background: var(--bg-mint); border-left-color: var(--green); }
+.callout.rose { background: var(--bg-rose); border-left-color: var(--burgundy); }
+.callout .label {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 8px;
+}
+.callout.warn .label { color: var(--gold); }
+.callout.green .label { color: var(--green); }
+.callout.rose .label { color: var(--burgundy); }
+.callout p:last-child { margin-bottom: 0; }
+
+.comparison {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin: 28px 0;
+}
+.comparison .col {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+.comparison .col h4 {
+  font-size: 15px; margin: 0 0 4px;
+  color: var(--text); line-height: 1.4;
+}
+.comparison .col .col-sub {
+  font-size: 12px; color: var(--text-muted);
+  margin-bottom: 14px; text-transform: uppercase;
+  letter-spacing: .06em; font-weight: 600;
+}
+.comparison .col.lose { background: #fef6f6; border-color: #fcd9d9; }
+.comparison .col.lose .col-sub { color: var(--red); }
+.comparison .col.win { background: var(--bg-mint); border-color: #a7f3d0; }
+.comparison .col.win .col-sub { color: var(--green); }
+.comparison .col p { font-size: 14.5px; line-height: 1.55; margin: 0 0 10px; }
+.comparison .col p:last-child { margin-bottom: 0; }
+@media (max-width: 720px) { .comparison { grid-template-columns: 1fr; } }
+
+.step {
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 22px 26px;
+  margin: 18px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.step.green { border-left-color: var(--green); background: linear-gradient(90deg, var(--bg-mint) 0%, white 30%); }
+.step.warn { border-left-color: var(--gold); background: linear-gradient(90deg, var(--bg-warn) 0%, white 30%); }
+.step.burgundy { border-left-color: var(--burgundy); background: linear-gradient(90deg, var(--bg-rose) 0%, white 30%); }
+.step .step-num {
+  display: inline-block;
+  background: var(--accent); color: white;
+  font-weight: 700; font-size: 11px;
+  padding: 3px 10px; border-radius: 99px;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+.step.green .step-num { background: var(--green); }
+.step.warn .step-num { background: var(--gold); }
+.step.burgundy .step-num { background: var(--burgundy); }
+.step h4 {
+  margin: 0 0 8px; font-size: 17px;
+  font-weight: 600;
+}
+.step p { font-size: 15.5px; margin: 0 0 12px; }
+.step .step-out {
+  background: #f8fafc;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.6;
+  color: var(--text-soft);
+  white-space: pre-wrap;
+  margin-top: 12px;
+}
+.step .step-out.green { background: #f0fdf4; color: var(--green); border-color: #a7f3d0; }
+.step .step-out.warn { background: var(--bg-warn); color: #92400e; border-color: #fde68a; }
+.step .step-out.burgundy { background: var(--bg-rose); color: var(--burgundy); border-color: #fbcfe8; }
+
+.figure {
+  margin: 32px 0;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.figure svg { display: block; width: 100%; height: auto; }
+.figure .caption {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 12px; line-height: 1.5;
+  text-align: center;
+  font-style: italic;
+}
+
+.timeline {
+  position: relative; padding-left: 32px; margin: 24px 0;
+}
+.timeline::before {
+  content: ''; position: absolute;
+  left: 10px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--line);
+}
+.timeline .ev {
+  position: relative; padding-bottom: 24px;
+}
+.timeline .ev::before {
+  content: ''; position: absolute;
+  left: -27px; top: 7px;
+  width: 14px; height: 14px;
+  border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-pale);
+}
+.timeline .ev .date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--accent); font-weight: 600;
+  margin-bottom: 3px; letter-spacing: .04em;
+}
+.timeline .ev .title { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+.timeline .ev .desc { font-size: 14.5px; color: var(--text-soft); }
+
+.bignum {
+  display: inline-block;
+  font-family: 'Source Serif 4', serif;
+  font-size: 56px; font-weight: 700;
+  color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+}
+.bignum-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin: 32px 0; padding: 24px;
+  background: var(--bg-soft); border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.bignum-row .item .l {
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 6px; line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .bignum-row { grid-template-columns: 1fr; }
+  .bignum { font-size: 42px; }
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.faq-item h4 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 18px; font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+.faq-item p {
+  font-size: 15.5px; color: var(--text);
+  margin-bottom: 0;
+}
+
+footer.site {
+  background: var(--text); color: #d4d4d8;
+  padding: 56px 32px; text-align: center;
+}
+footer.site .inner { max-width: 880px; margin: 0 auto; }
+footer.site h4 {
+  font-family: 'Source Serif 4', serif;
+  color: white; font-size: 20px; margin: 0 0 16px;
+}
+footer.site p { font-size: 14px; color: #a1a1aa; max-width: 600px; margin: 0 auto 16px; }
+footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 20px 0 12px; font-size: 14px; }
+footer.site .links a { color: #93c5fd; border-bottom: 1px solid transparent; }
+footer.site .links a:hover { border-bottom-color: #93c5fd; }
+footer.site .meta-line { margin-top: 24px; padding-top: 20px; border-top: 1px solid #3f3f46; font-size: 13px; color: var(--text-light); }
+
+ul.tight { padding-left: 22px; margin: 12px 0 18px; }
+ul.tight li { margin-bottom: 6px; }
+
+table.compare {
+  width: 100%; border-collapse: collapse;
+  margin: 24px 0; font-size: 14.5px;
+}
+table.compare th, table.compare td {
+  text-align: left; padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.compare thead th {
+  background: var(--bg-soft); font-weight: 600;
+  color: var(--text); font-size: 13px;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+table.compare tbody tr:hover { background: var(--bg-soft); }
+table.compare td:first-child { font-weight: 600; color: var(--text); width: 24%; }
+
+@media (max-width: 700px) {
+  section.hero { padding: 48px 20px 36px; }
+  section.hero h1 { font-size: 32px; }
+  section.hero .lede { font-size: 17px; }
+  section.hero .stats { grid-template-columns: 1fr 1fr; gap: 16px; }
+  main { padding: 0 20px; }
+  section.story { padding: 56px 0 32px; }
+  section.story.alt { margin: 0 -20px; padding: 56px 20px 32px; }
+  section.story h2 { font-size: 26px; }
+  section.story h3 { font-size: 20px; }
+  section.story .deck { font-size: 16.5px; }
+}
+
+@media print {
+  header.topbar { display: none; }
+  section.story { page-break-inside: avoid; }
+  body { font-size: 11pt; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <a href="#top" class="brand">Process<span class="dot">·</span>Heal</a>
+    <nav>
+      <a href="#summary">Summary</a>
+      <a href="#problem">Significance</a>
+      <a href="#prior-work">Prior work</a>
+      <a href="#gap">Research gap</a>
+      <a href="#precedents">Precedents</a>
+      <a href="#approach">Methodology</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#phase1">Phase 1</a>
+      <a href="#phase2">Phase 2</a>
+      <a href="#om1325">Case study</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#impact">Impact</a>
+      <a href="#faq">Anticipated questions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="inner">
+    <div class="kicker">UREAP 2026 · Project Overview · Thompson Rivers University</div>
+    <h1>ProcessHeal: A Process Mining Framework for Building HVAC Fault Detection and Diagnosis</h1>
+    <p class="lede">ProcessHeal is the <strong class="key">first project to use process mining for building HVAC fault detection</strong>. Process mining is a technique that learns the expected sequence of steps a system goes through, then flags any time the actual sequence deviates. We will test the framework on a <mark class="key">public dataset from Lawrence Berkeley National Laboratory</mark> and then apply it to <mark class="key">real data from Thompson Rivers University's Campus Activity Centre</mark>. The goal: instead of saying "something is wrong" with a probability score, ProcessHeal tells facility staff <strong>which step of the HVAC control sequence broke and which piece of equipment is responsible</strong>.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">7 / 10</div><div class="l">Top AHU faults are behavior-based (Crowe et al., 2023, n = 60,000+ equipment)</div></div>
+      <div class="stat"><div class="v">0</div><div class="l">Published applications of process mining to HVAC FDD (three independent surveys)</div></div>
+      <div class="stat"><div class="v green">98.9%</div><div class="l">F1 score reported for analogous PM application to manufacturing CPS (Vitale et al., 2025)</div></div>
+      <div class="stat"><div class="v gold">$45M</div><div class="l">TRU Low-Carbon District Energy System capital investment</div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section class="story" id="summary">
+  <div class="section-num">01</div>
+  <h2>Project summary</h2>
+  <p class="deck">An HVAC system follows a defined sequence of steps: outdoor air enters through a damper, mixes with return air from the rooms, passes through a cooling or heating coil, and is pushed by a supply fan into the building. Current fault detection methods check sensor readings one at a time to see if any single value is wrong. ProcessHeal does something different — it checks whether the entire sequence of steps happens in the right order.</p>
+
+  <h3>What is process mining?</h3>
+  <p>Process mining is a technique developed for business and manufacturing analysis. It does two things:</p>
+  <ul class="tight">
+    <li><strong>Discovery</strong> — it learns the expected sequence of steps directly from historical data, producing a visual diagram called a <strong>Petri net</strong>. A Petri net shows the states a system goes through and how it moves between them.</li>
+    <li><strong>Conformance checking</strong> — it compares any new operating period against the learned diagram. When the actual sequence deviates from the expected one, conformance checking <mark class="key">tells you exactly which step was skipped, repeated, or executed out of order</mark>.</li>
+  </ul>
+
+  <p>Process mining has been used successfully in business workflows, manufacturing assembly lines, healthcare processes, and industrial Internet-of-Things systems. <strong>It has never been applied to building HVAC</strong> — and that is the gap this project fills.</p>
+
+  <h3>How we will use it</h3>
+  <p>The project has two phases. In <strong>Phase 1 (April–July 2026)</strong>, we will test the framework on a public dataset from Lawrence Berkeley National Laboratory (LBNL) that includes labeled HVAC faults, so we can measure how accurately the framework detects them. In <strong>Phase 2 (July–September 2026)</strong>, we will apply the validated framework to real data from the Building Automation System (BAS — the computer that controls HVAC equipment) at TRU's Campus Activity Centre. The output for TRU Facilities will be a <mark class="key">prioritized list of detected faults, ranked by severity and tied to specific equipment</mark> — a report Facilities staff can use directly to plan repairs.</p>
+
+  <div class="takeaway">
+    <p>ProcessHeal converts the problem from "is this sensor reading wrong?" into "is the script being followed?" — and tells facility staff <strong>exactly which line of the script broke</strong> and which piece of equipment is responsible.</p>
+  </div>
+
+  <div class="callout">
+    <div class="label">Five-point project synopsis</div>
+    <p><strong>1.</strong> Most HVAC faults happen when the system does the right actions in the <em>wrong order</em>, not when a single sensor reads a wrong value.</p>
+    <p><strong>2.</strong> Process mining is a technique built to detect these "wrong-order" problems. It has never been applied to building HVAC.</p>
+    <p><strong>3.</strong> The main technical step is teaching the framework to read continuous sensor data (like temperature curves) as discrete events (like "cooling started" or "damper opened").</p>
+    <p><strong>4.</strong> We will test the framework on a public dataset where faults are already labeled (so we can measure accuracy), then apply it to real data from TRU Campus Activity Centre.</p>
+    <p><strong>5.</strong> The output is not a probability score. It is a clear explanation: <em>which step in the control sequence failed, and which piece of equipment is responsible</em>.</p>
+  </div>
+</section>
+
+<section class="story alt" id="problem">
+  <div class="section-num">02</div>
+  <h2>Significance of the problem</h2>
+  <p class="deck">Buildings account for about 34% of global energy-related CO₂ emissions, and HVAC systems are the largest energy use within buildings. Between 15% and 30% of HVAC energy is wasted because of faults that go undetected. Most of these faults are not broken sensors — they are problems with the <em>order and timing</em> of control actions.</p>
+
+  <h3>The largest study of HVAC faults ever conducted</h3>
+  <p>In 2023, a team led by Crowe and Granderson (the LBNL fault-detection research group) published the most comprehensive study of HVAC fault prevalence in the literature. They analyzed multi-year fault data from <mark>over 60,000 pieces of HVAC equipment</mark> across <mark>317 commercial buildings</mark>, combining 1,563 different fault descriptions from seven different fault-detection software vendors into 182 standardized fault types.</p>
+
+  <div class="bignum-row">
+    <div class="item"><span class="bignum">245</span><div class="l">Reported faults per building per month (mean)</div></div>
+    <div class="item"><span class="bignum">40%</span><div class="l">Of AHUs are in a faulted state on any given day</div></div>
+    <div class="item"><span class="bignum">7 / 10</span><div class="l">Top AHU fault categories are behavior-based rather than condition-based</div></div>
+  </div>
+
+  <p>The last statistic is the main reason this research matters. A <strong>"behavior-based" fault</strong> is one where the HVAC system does the right kind of actions but in the wrong order or at the wrong time. Examples:</p>
+  <ul class="tight">
+    <li>The free-cooling mode ("economizer") doesn't start when the outdoor temperature drops to the level where it should</li>
+    <li>A temperature setpoint is changed for a meeting and never set back to normal</li>
+    <li>A heating valve opens in the middle of summer</li>
+    <li>Someone manually overrides a setting and forgets to release it</li>
+  </ul>
+  <p><mark class="key">None of these problems shows up as a single sensor reading out of range</mark>. They can only be detected by looking at the <em>sequence</em> of what happened over time — which is exactly what process mining is designed to do.</p>
+
+  <p>Among the specific faults Crowe et al. documented: Supply Air Temperature Setpoint problems on <mark>55% of monitored AHUs</mark>, control-schedule violations on <mark>34%</mark>, <mark>economizer (free-cooling) sequence faults on 31%</mark>, and cooling-coil-valve sequencing issues on <mark>35%</mark>. <strong>Every one of these is a sequencing problem.</strong></p>
+
+  <div class="callout">
+    <div class="label">A note on terminology</div>
+    <p><strong>AHU (Air Handling Unit):</strong> the large unit in the mechanical room that conditions air and pushes it to many rooms in the building.</p>
+    <p><strong>VAV box (Variable Air Volume box):</strong> a smaller device installed near each room (or group of rooms) that controls how much of the conditioned air actually reaches that space.</p>
+    <p><strong>BAS (Building Automation System):</strong> the computer system that controls and monitors HVAC equipment, sensors, and setpoints across a building.</p>
+  </div>
+
+  <div class="callout">
+    <div class="label">Implication</div>
+    <p>The dominant fault category in commercial HVAC is the category that existing detection methods are <mark class="key">least able to identify</mark>, because both machine-learning thresholds and rule-based methods evaluate sensor states one time step at a time, rather than the order in which control actions occur. <strong>Process mining is specifically designed to detect temporal-ordering deviations.</strong> The methodology is aligned with the dominant fault class.</p>
+  </div>
+
+  <div class="takeaway">
+    <p>The most-common HVAC faults are <strong>sequencing problems</strong>, not single-sensor problems. Existing tools are built to find single-sensor problems. <strong>ProcessHeal is built for the sequencing problems.</strong></p>
+  </div>
+
+  <h3>A common complaint we will use as an example</h3>
+  <p>Consider a typical complaint at a TRU classroom: during summer, the room consistently gets too hot during occupied hours. Zone temperature reaches <mark>75-77°F</mark> even though the cooling setpoint is 72°F. Facilities staff check the obvious things: the thermostat reads correctly, the supply fan is running, the cooling valve looks like it modulates. They still don't know what's wrong. <strong>The cause is hidden somewhere downstream of routine inspection.</strong></p>
+  <p>We walk through this case in detail in Section 10 to show exactly what ProcessHeal would tell Facilities — and why current methods cannot.</p>
+</section>
+
+<section class="story" id="prior-work">
+  <div class="section-num">03</div>
+  <h2>Existing approaches</h2>
+  <p class="deck">Over the past two decades, HVAC fault detection research has split into two main approaches. Both contribute useful capabilities, but both have weaknesses when it comes to detecting "sequencing" faults — which Crowe et al. showed are the most common kind.</p>
+
+  <h3>Approach 1: Machine learning classifiers</h3>
+  <p>The first approach trains a machine learning model — neural networks, random forests, or similar — to look at sensor data and decide whether a fault is present. The model is given many examples of "normal" data and "faulty" data during training, then it learns to tell them apart. Bi et al. (2024) reviewed 211 papers using this approach between 2013 and 2023, covering 15 traditional ML methods and 8 deep-learning methods.</p>
+
+  <p>On the LBNL public dataset (the same one we will use), reported accuracy is already very high:</p>
+
+  <ul class="tight">
+    <li>Tun, Wong, and Ling (2021), in <em>Sensors</em>, report <mark>98% accuracy</mark> across 13 fault types using a hybrid Random Forest plus Support Vector Machine classifier.</li>
+    <li>Islam, Ahmed, and Khan (2024), in the ICCCNT proceedings, report <mark>99% accuracy</mark> using Random Forest, KNN, and Decision Tree classifiers on the LBNL FDD SZVAV and SZCAV subsets.</li>
+    <li>Prince, Yoon, and Kumar (2025), in <em>Systems</em> 13(5), report <mark>97% accuracy</mark> for a 13-layer 1D-CNN-LSTM hybrid evaluated on three real-building datasets.</li>
+    <li>Deng, Chen et al. (2024), in <em>Energy and Buildings</em> 324, report <mark>88.09% accuracy on the same LBNL SDAHU subset</mark> employed in this proposal, using an Adaptive Fusion Graph Convolutional Network with per-sensor importance scores serving as the interpretability mechanism.</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="label">Why this approach falls short</div>
+    <p>The problem is that the output is just a number — a probability between 0 and 1. <strong>It tells you whether something is wrong, but not what is wrong or where to look.</strong> For the hot-classroom example from Section 2, a machine learning classifier would output something like <mark class="key">"anomaly detected, probability 0.87"</mark>. That doesn't help Facilities figure out which actuator to inspect or which valve to repair.</p>
+    <p>The researchers know this. Prince et al. (2025) end their paper saying <em>"future work may explore explainable AI methods (e.g., SHAP, LIME)"</em> — meaning they have high accuracy but no explanation, and the explanation has to be added on later as a separate technique. <mark class="key">Interpretability is still an open problem in this approach</mark>.</p>
+    <p>There is also a serious reproducibility problem. Mukhtar et al. (2025) audited 366 machine-learning HVAC fault-detection papers from 2014-2024 and reviewed <mark>65 of them in detail</mark>. They found that <mark>only 2 of those 65 papers shared their code</mark> (and one of those links was broken), and that <mark>72% don't even say whether their dataset is public</mark>. This means most published results cannot be independently verified.</p>
+  </div>
+
+  <h3>Approach 2: Rule-based fault correction</h3>
+  <p>The second approach, developed over a decade by the LBNL research group, works differently. Engineers manually write if-then rules for specific known faults: <em>"if the cooling valve is commanded closed but supply air temperature keeps dropping, then the valve is leaking — apply this fix."</em> When a fault is detected, the system can automatically correct it by sending new commands to the BAS over the BACnet protocol.</p>
+
+  <p>The main paper here is Pritoni et al. (2022), which implemented <mark>seven hand-written correction rules</mark> and tested them at <mark>4 buildings using 3 different BAS platforms</mark>, covering 225 pieces of equipment. The seven rules cover:</p>
+
+  <ul class="tight">
+    <li>HVAC schedules incorrectly programmed</li>
+    <li>Manual override not released</li>
+    <li>Zone temperature setpoint setback</li>
+    <li>Control hunting (PID retuning)</li>
+    <li>Rogue zone</li>
+    <li>AHU static pressure setpoint reset</li>
+    <li>AHU supply-air-temperature setpoint reset</li>
+  </ul>
+
+  <p>The earlier paper, Lin, Pritoni, Chen, and Granderson (2020) in <em>Energies</em> 13:2598, designed nine algorithms, of which the seven above were field-deployed. Lin et al. (2023) subsequently deep-dived into the control-hunting algorithm, field-testing it on 9 VAV reheat boxes in a Berkeley office building and eliminating oscillation in all 9 cases.</p>
+
+  <div class="callout warn">
+    <div class="label">Why this approach falls short</div>
+    <p>Each of those seven rules handles one specific fault that an engineer anticipated and wrote a rule for. <strong>Adding the eighth fault requires writing new code.</strong> If the cause of a hot classroom is one of the seven patterns, the system catches it. If the cause is something the engineers didn't anticipate — like a mechanically stuck VAV damper, or a heating valve leaking during cooling season — <mark class="key">the rule-based system either misses it entirely or flags a generic "comfort fault" with no useful detail</mark>.</p>
+    <p>This is the fundamental limit of expert-written rules: <mark class="key">the system can only find the faults its authors thought to write rules for</mark>.</p>
+  </div>
+
+  <h3>The shared blind spot</h3>
+  <p>Machine learning looks at sensor values one moment at a time. Rule-based methods look for specific patterns that engineers anticipated. <strong class="key">Neither approach thinks of the HVAC system as a process</strong> — a sequence of states the system moves through in a defined order. That is the gap our framework fills.</p>
+
+  <div class="takeaway">
+    <p>ML produces probability scores without explanation. Rule-based methods catch only anticipated faults. <strong>Both paradigms miss the structural origin of behavior-based faults.</strong></p>
+  </div>
+</section>
+
+<section class="story alt" id="gap">
+  <div class="section-num">04</div>
+  <h2>The research gap</h2>
+  <p class="deck">Process mining has been used for over twenty years across manufacturing, logistics, healthcare, banking, software systems, food production, rail signaling, and industrial IoT. It has <em>never</em> been applied to building HVAC fault detection. Four separate systematic reviews, plus the LBNL research group's own analysis of fault-detection methods, all confirm this gap from different angles.</p>
+
+  <h3>Survey 1 — Bi et al. (2024): a review of AI methods in HVAC fault detection</h3>
+  <p>This 2024 paper reviewed <mark>211 AI-based HVAC fault-detection studies</mark> published between 2013 and 2023. The authors organized every method they found into a tree with four main branches (traditional ML, deep learning, hybrid AI, physical models) and 23 specific methods (neural networks, SVMs, decision trees, CNNs, autoencoders, and so on). <strong class="key">Process mining does not appear anywhere in this tree.</strong> Petri nets, conformance checking, event logs, business process management — none of these terms appear in the method classification.</p>
+
+  <h3>Survey 2 — Akhramovich et al. (2024): a review of process mining in Industry 4.0</h3>
+  <p>Looking at the same question from the other direction: this 2024 paper surveyed <mark>47 papers that used process mining for Industry 4.0 applications</mark>. The applications include production lines, factory logistics, assembly, alarm management, supply chain, product lifecycle management, and even underground mining. <strong class="key">Zero of these papers applied process mining to building HVAC, building energy, or commercial buildings.</strong> The closest energy-related application is underground mining.</p>
+
+  <h3>Survey 3 — Brzychczy et al. (2025): a review of process mining specifically on sensor data</h3>
+  <p>This 2025 paper reviewed <mark>36 papers that use process mining on sensor data</mark> — the closest possible review to what our project does. Their breakdown of the application domains is: Industrial (14 papers), Smart home (11), Healthcare (7), Smart office (2), Smart product (2), Other (1). <strong class="key">Zero of these 36 papers apply process mining to building HVAC.</strong> The "smart home" and "smart office" entries use motion sensors to track when people are present, not to analyze how the HVAC system is operating. This review is especially meaningful because <mark class="key">two of its authors invented the original method for turning sensor data into events</mark> — they would be the most likely researchers in the world to know about any existing HVAC application, and they found none.</p>
+
+  <h3>Survey 4 — De Luzi et al. (2025): BPM and IoT</h3>
+  <p>A 2025 review of <mark>93 papers connecting Business Process Management and Internet of Things</mark>. Manufacturing, logistics, and healthcare dominate. <strong class="key">Building HVAC and building energy systems are essentially absent.</strong></p>
+
+  <h3>Survey 5 — Granderson et al. (2017): the LBNL team's own classification of fault-detection methods</h3>
+  <p>This 2017 LBNL technical report classified 14 commercial fault-detection software products using the standard industry classification of methods: model-based, rule-based, and process-history-based (the black-box machine-learning category). <strong class="key">Process mining is not in this classification — not even as a sub-category.</strong> This matters because <mark class="key">the LBNL team produced the dataset we will use</mark> and is one of the most influential research groups in HVAC fault detection. They have not considered process mining as a method.</p>
+
+  <div class="callout">
+    <div class="label">Convergent evidence</div>
+    <p>Four independent systematic surveys (Bi 2024, Akhramovich 2024, Brzychczy 2025, De Luzi 2025) and one canonical methodology survey (Granderson 2017) converge on <mark class="key">the same finding from five distinct vantage points: process mining has not been applied to building HVAC fault detection</mark>. This convergence provides robust evidence that the gap is structural rather than coincidental, and that the proposed research occupies an <strong class="key">empty methodological niche</strong> rather than re-implementing an existing approach.</p>
+  </div>
+
+  <h3>Why the gap exists — the technical barrier</h3>
+  <p>The reason process mining hasn't been used on HVAC yet is a specific technical mismatch. <strong class="key">Process mining algorithms need discrete events</strong> — clearly defined, named occurrences like "cooling started" or "damper opened" at specific times. <strong class="key">HVAC sensors produce continuous data</strong> — minute-by-minute readings of temperature, airflow, valve position, etc. The data type doesn't match what the algorithms expect.</p>
+
+  <p>Converting continuous sensor data into discrete events is called <strong>event abstraction</strong>, and it has been identified as the key bottleneck for using process mining in physical domains. The good news: researchers have already solved this problem for manufacturing (Janssen et al., 2021) and for food pasteurization (Moradbeikie et al., 2025). <strong>Our methodological contribution is adapting these techniques to HVAC</strong>, using:</p>
+  <ul class="tight">
+    <li><strong>Threshold detection</strong> — emit an event when a sensor reading crosses a defined limit (e.g., when outdoor temperature drops below 60°F)</li>
+    <li><strong>Change-point detection</strong> — emit an event when a sensor's behavior pattern shifts noticeably</li>
+    <li><strong>ASHRAE Guideline 36 rules</strong> — the industry standard that defines how an AHU should behave; we use it to emit events for specific control actions (e.g., "economizer mode entered", "command-position mismatch")</li>
+  </ul>
+
+  <div class="takeaway">
+    <p>The gap is real. The reason it exists — <strong>sensors produce continuous data, process mining needs discrete events</strong> — has been solved in other industries. <strong>Adapting that solution to HVAC is our technical contribution.</strong></p>
+  </div>
+</section>
+
+<section class="story" id="precedents">
+  <div class="section-num">05</div>
+  <h2>Methodological precedents</h2>
+  <p class="deck">We have shown the gap is real. Now we need to show the technique will actually work. Three recent peer-reviewed papers demonstrate that process mining successfully operates on continuous sensor data in domains similar to HVAC.</p>
+
+  <h3>Precedent 1 — Manufacturing (Vitale et al., 2025)</h3>
+  <p>Vitale and colleagues built a process-mining pipeline for fault diagnosis on a robotic-arm assembly line. <strong class="key">Their pipeline uses the same sequence of steps we are proposing for HVAC</strong>: take raw sensor data → group similar moments together → generate event logs → discover the expected process (the Petri net) → check new operations against the discovered process to flag faults.</p>
+  <p>Their results: <mark>F1 scores up to 98.9%</mark> on detecting faults, reaching <mark>100% under certain settings</mark>. The conformance check runs in <mark>0.020 seconds</mark>, fast enough for real-time use. <strong>This pipeline outperformed several deep-learning baselines</strong> (autoencoder-based methods). This is the strongest evidence that the methodology works on continuous sensor data.</p>
+
+  <h3>Precedent 2 — Food pasteurization (Moradbeikie et al., 2025)</h3>
+  <p>This 2025 paper applied process mining to milk pasteurization — <strong class="key">a continuous-flow thermal process that is structurally very similar to HVAC</strong>. Both pasteurization and HVAC operate on a regulated sequence of thermal stages and use continuous sensors. The authors took <mark>seven continuous sensor signals</mark> (temperature, pH, conductivity, viscosity, turbidity, flow, pressure), converted them to discrete events using statistical methods, and performed conformance checking against food-safety rules called HACCP.</p>
+  <p>The analogy to our project is direct: <mark class="key">pasteurization sensors and stages map onto HVAC sensors and operating modes</mark>. <strong>The HACCP rules play the same role in their study that ASHRAE Guideline 36 control sequences will play in ours.</strong> If process mining works for pasteurization, it should work for HVAC.</p>
+
+  <h3>Precedent 3 — Industrial IoT sensors (Husom et al., 2026)</h3>
+  <p>This 2026 paper developed UDAVA, an open-source software pipeline for industrial IoT systems that combines clustering with process mining and conformance checking. They tested it on three industrial datasets including grinding machines and aerospace bearings. <strong>Their key finding: combining process mining with simpler clustering catches faults that neither approach alone would find.</strong> This is the same hybrid approach we will test in our RQ4.</p>
+
+  <h3>Precedent 4 — Hybrid process-mining + machine-learning (Vitale et al., 2025b)</h3>
+  <p>This is the paper that validates our RQ4 — the question of whether combining process mining with machine learning beats either alone. The authors took conformance-check results from process mining and used them as inputs to a machine-learning classifier, then tested this hybrid approach across four very different datasets (synthetic processes, rail signaling, healthcare).</p>
+  <p>Across all four datasets, the hybrid configuration was dramatically better than process mining alone:</p>
+  <ul class="tight">
+    <li>PDC 2020: Hybrid F1 = <mark>97.3%</mark>; baseline pure-conformance F1 = <mark>36.1%</mark></li>
+    <li>PDC 2021: Hybrid F1 = <mark>88.9%</mark>; baseline = <mark>56.6%</mark></li>
+    <li>ERTMS (rail signaling): Hybrid F1 = <mark>90.5%</mark>; baseline = <mark>78.8%</mark></li>
+    <li>COVAS (healthcare): Hybrid F1 = <mark>88.5%</mark>; baseline = <mark>19.4%</mark></li>
+  </ul>
+  <p>The hybrid configuration maintains F1 scores in the 88–97% range across all four datasets, while pure conformance checking ranges from 19% to 79%. <strong class="key">The hybrid approach provides a 30 to 70 F1-point improvement over standalone conformance checking.</strong> The same improvement margin is hypothesized to hold for HVAC fault detection in RQ4 of this proposal.</p>
+
+  <div class="callout green">
+    <div class="label">Summary — why we are confident this will work</div>
+    <p>Process mining works on continuous sensor data in <strong>manufacturing</strong> (Vitale 2025a, <mark>F1 = 98.9%</mark>). It works on <strong>continuous-flow thermal processes very similar to HVAC</strong> (Moradbeikie 2025 on pasteurization). And combining process mining with machine learning provides <strong>large F1 improvements</strong> over either approach alone (Vitale 2025b). <strong class="key">The technique is mature. The missing piece is the HVAC adaptation, which is what this project builds.</strong></p>
+  </div>
+
+  <div class="takeaway">
+    <p>Three peer-reviewed papers in similar domains show the technique works. <strong>The missing piece is HVAC-specific adaptation</strong> — that is exactly what this project provides.</p>
+  </div>
+</section>
+
+<section class="story alt" id="approach">
+  <div class="section-num">06</div>
+  <h2>Proposed methodology</h2>
+  <p class="deck">Our framework has four steps. Each step has a peer-reviewed precedent from a similar industry. Each step's output becomes the next step's input.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/></marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#047857"/></marker>
+      </defs>
+      <rect x="10" y="50" width="200" height="160" rx="10" fill="#f0f7ff" stroke="#1e40af" stroke-width="1.5"/>
+      <text x="110" y="80" text-anchor="middle" font-size="13" fill="#1e40af" font-weight="700">STEP 1</text>
+      <text x="110" y="106" text-anchor="middle" font-size="16" fill="#18181b" font-weight="600">Event Abstraction</text>
+      <text x="110" y="130" text-anchor="middle" font-size="11" fill="#3f3f46">Continuous CSV</text>
+      <text x="110" y="146" text-anchor="middle" font-size="11" fill="#3f3f46">→ XES event log</text>
+      <text x="110" y="172" text-anchor="middle" font-size="10" fill="#71717a">Threshold + PELT</text>
+      <text x="110" y="186" text-anchor="middle" font-size="10" fill="#71717a">+ ASHRAE G36 rules</text>
+      <text x="110" y="206" text-anchor="middle" font-size="10" fill="#047857" font-style="italic">precedent: Janssen et al. 2021</text>
+      <line x1="215" y1="130" x2="240" y2="130" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr-blue)"/>
+      <rect x="240" y="50" width="200" height="160" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+      <text x="340" y="80" text-anchor="middle" font-size="13" fill="#047857" font-weight="700">STEP 2</text>
+      <text x="340" y="106" text-anchor="middle" font-size="16" fill="#18181b" font-weight="600">Discovery</text>
+      <text x="340" y="130" text-anchor="middle" font-size="11" fill="#3f3f46">Event log</text>
+      <text x="340" y="146" text-anchor="middle" font-size="11" fill="#3f3f46">→ Petri net</text>
+      <text x="340" y="172" text-anchor="middle" font-size="10" fill="#71717a">Inductive miner</text>
+      <text x="340" y="186" text-anchor="middle" font-size="10" fill="#71717a">via PM4Py</text>
+      <text x="340" y="206" text-anchor="middle" font-size="10" fill="#047857" font-style="italic">precedent: Vitale et al. 2025a</text>
+      <line x1="445" y1="130" x2="470" y2="130" stroke="#047857" stroke-width="2" marker-end="url(#arr-green)"/>
+      <rect x="470" y="50" width="200" height="160" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+      <text x="570" y="80" text-anchor="middle" font-size="13" fill="#b45309" font-weight="700">STEP 3</text>
+      <text x="570" y="106" text-anchor="middle" font-size="16" fill="#18181b" font-weight="600">Conformance</text>
+      <text x="570" y="130" text-anchor="middle" font-size="11" fill="#3f3f46">Replay logs against</text>
+      <text x="570" y="146" text-anchor="middle" font-size="11" fill="#3f3f46">expected Petri net</text>
+      <text x="570" y="172" text-anchor="middle" font-size="10" fill="#71717a">Fitness · Precision</text>
+      <text x="570" y="186" text-anchor="middle" font-size="10" fill="#71717a">Alignment cost</text>
+      <text x="570" y="206" text-anchor="middle" font-size="10" fill="#047857" font-style="italic">interpretable diagnosis</text>
+      <line x1="675" y1="130" x2="700" y2="130" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr-blue)"/>
+      <rect x="700" y="50" width="170" height="160" rx="10" fill="#fef2f7" stroke="#831843" stroke-width="1.5"/>
+      <text x="785" y="80" text-anchor="middle" font-size="13" fill="#831843" font-weight="700">STEP 4</text>
+      <text x="785" y="106" text-anchor="middle" font-size="16" fill="#18181b" font-weight="600">Hybrid PM+ML</text>
+      <text x="785" y="130" text-anchor="middle" font-size="11" fill="#3f3f46">PM features</text>
+      <text x="785" y="146" text-anchor="middle" font-size="11" fill="#3f3f46">→ ML classifier</text>
+      <text x="785" y="172" text-anchor="middle" font-size="10" fill="#71717a">Vitale 2025b precedent</text>
+      <text x="785" y="186" text-anchor="middle" font-size="10" fill="#71717a">+30–70 F1 improvement</text>
+      <text x="440" y="252" text-anchor="middle" font-size="13" fill="#3f3f46">Output: <tspan fill="#047857" font-weight="600">structurally interpretable per-component fault diagnosis</tspan> with accuracy metrics on the LBNL FDD benchmark</text>
+    </svg>
+    <div class="caption">Figure 1. The four-step ProcessHeal pipeline. Each step has a methodological precedent in an adjacent industrial or IoT domain; the contribution of the proposed research is HVAC-specific adaptation.</div>
+  </div>
+
+  <h3>Step 1 — Event abstraction (Research Question 1)</h3>
+  <p>HVAC sensors produce continuous numbers — temperatures, airflow rates, valve positions — every minute. Process mining algorithms need <strong>events</strong>: clearly named occurrences like "cooling started at 7:14 AM" or "damper command mismatch detected at 8:32 AM". <strong class="key">Converting continuous sensor data into discrete events is the technical heart of this project.</strong></p>
+
+  <p>We will use three complementary techniques to do this conversion:</p>
+  <ul class="tight">
+    <li><strong>Threshold detection</strong> — emit an event when a sensor crosses a defined line (for example, an event fires when outdoor temperature drops below 60°F, which is the temperature where the AHU should switch to "free cooling" mode under ASHRAE Guideline 36)</li>
+    <li><strong>Change-point detection</strong> — emit an event when a sensor's pattern shifts noticeably (for example, when a cooling valve starts oscillating instead of modulating smoothly)</li>
+    <li><strong>HVAC-specific rules</strong> — emit events for important control actions (for example, <code>cooling_active</code> when the cooling valve crosses 5% open; <code>command_mismatch</code> when an actuator's measured position doesn't match what the controller commanded)</li>
+  </ul>
+
+  <p>The methodological foundation is a 2021 paper by Janssen, Mannhardt, Koschmider, and van Zelst that demonstrated this kind of conversion on manufacturing data. <strong>We are the first to adapt the technique to HVAC</strong>, using ASHRAE Guideline 36 (the industry-standard control specification) as the source of HVAC-specific rules — just as Moradbeikie et al. (2025) used HACCP food-safety rules for pasteurization.</p>
+
+  <h3>Step 2 — Process discovery (Research Question 2, part 1)</h3>
+  <p>Once we have an event log of normal HVAC operation, we use PM4Py (an open-source Python library that is the standard implementation of process-mining algorithms) to <strong>discover the Petri net</strong> — the diagram of how the AHU is supposed to operate.</p>
+  <p>For a single-duct AHU, the discovered Petri net should look like a four-state machine matching the standard ASHRAE Guideline 36 sequence:</p>
+  <ul class="tight">
+    <li><strong>State A — System off</strong>: building unoccupied; fans off; valves closed</li>
+    <li><strong>State B — Heating mode (or cooling locked out)</strong>: outdoor air below 33.8°F; OA damper at minimum (10%)</li>
+    <li><strong>State C — Economizer mode (free cooling)</strong>: outdoor air between 33.8°F and 60°F; OA damper modulates to bring in outside air for free cooling</li>
+    <li><strong>State D — Mechanical cooling</strong>: outdoor air above 60°F; cooling coil valve modulates to cool the air</li>
+  </ul>
+  <p>The diagram also includes rules about when the system moves between states (occupancy schedule, outdoor temperature thresholds). <strong class="key">The discovered Petri net captures these rules automatically, including hidden constraints — like "heating valve and cooling valve should never both be open at the same time."</strong> These constraints are not hand-coded by anyone. They emerge naturally from the training data because, in healthy operation, that is how the system actually behaves.</p>
+
+  <h3>Step 3 — Conformance checking (Research Question 2, part 2)</h3>
+  <p>This is where ProcessHeal becomes a fault detector. Once we have the Petri net showing expected operation, we take any new period of data and replay it against the diagram. The conformance-check algorithm calculates several metrics:</p>
+  <ul class="tight">
+    <li><strong>Fitness</strong> — how much of the observed behavior matches the expected diagram (0 = no overlap, 1 = perfect match)</li>
+    <li><strong>Precision</strong> — how tightly the diagram describes what actually happens (low precision means the diagram is too loose)</li>
+    <li><strong>Alignment cost</strong> — the total "edit distance" between what happened and what should have happened</li>
+    <li><strong>Localized violations</strong> — the specific steps that fired in the wrong order, were skipped, or fired when they shouldn't have</li>
+  </ul>
+  <p><strong class="key">The output is not a probability score. It is a structured report</strong>: which step in the sequence deviated, when, by how much, and which piece of equipment is responsible. <strong>That structured report is the diagnosis.</strong></p>
+
+  <h3>Step 4 — Hybrid configuration: process mining + machine learning (Research Question 4)</h3>
+  <p>Conformance checking alone can struggle with noisy or subtle faults. The fix, validated by Vitale et al. (2025b), is to use the metrics from conformance checking (fitness scores, deviation counts, alignment costs) as <strong>inputs to a machine-learning classifier</strong> (Random Forest, SVM, XGBoost, or a small neural network).</p>
+  <p>This hybrid keeps the interpretability of process mining — every input to the ML classifier is a meaningful number from the Petri net analysis, not a raw sensor reading — while letting machine learning improve the accuracy. Vitale et al. (2025b) showed this kind of hybrid gives a 30-70 F1-point improvement over conformance checking alone across four different domains. RQ4 asks whether that same improvement holds for HVAC.</p>
+
+  <h3>Bonus: machine-learning baselines (Research Question 3)</h3>
+  <p>To prove our framework is actually better, we have to compare against the methods other researchers use. RQ3 sets up a <strong class="key">four-way comparison on the same LBNL dataset</strong>: process-mining alone, machine-learning alone (Random Forest, SVM, KNN, CNN-LSTM), hybrid PM+ML, and <mark class="key">the closest published competitor (AFGCN, Deng et al., 2024)</mark>. All four configurations get the same data, same fault types, same cross-validation procedure. This is how we prove the framework is at least as accurate as ML while also being more interpretable.</p>
+
+  <div class="takeaway">
+    <p>Four steps, each with a published precedent. The novelty is not the algorithms — those have been proven elsewhere. The novelty is <strong>applying them to HVAC for the first time</strong>, by building the event-abstraction layer that converts continuous sensor data into events the algorithms can process.</p>
+  </div>
+</section>
+
+<section class="story" id="dataset">
+  <div class="section-num">07</div>
+  <h2>Benchmark dataset</h2>
+  <p class="deck">For Phase 1, we will test our framework on the LBNL FDD Single-Duct AHU dataset — the most widely used public dataset for HVAC fault detection research. We chose it because it has labeled faults (so we know what is "wrong" in each case) and many published ML benchmarks (so we can directly compare our accuracy against existing methods).</p>
+
+  <h3>Where the dataset comes from</h3>
+  <p>The LBNL Fault Detection and Diagnostics datasets were released by Granderson and colleagues in 2020. They are the first publicly available, labeled HVAC fault datasets. The corpus has three layers:</p>
+  <ul class="tight">
+    <li><strong>Simulation</strong> — computer-generated data from physics-based HVAC simulators (the layer our SDAHU subset comes from)</li>
+    <li><strong>Laboratory</strong> — real HVAC equipment tested at LBNL's FLEXLAB and ORNL's Flexible Research Platform, with faults deliberately injected</li>
+    <li><strong>Field</strong> — real building data from the Iowa Energy Center, capturing real-world noise and operational variability</li>
+  </ul>
+  <p>The dataset family covers <mark>five HVAC system types</mark> with fault severities ranging from minor to fully developed. The authors estimate that <mark>4 to 5% of US national energy savings is recoverable from FDD-driven correction</mark>, and that existing FDD deployments yield 7% median portfolio savings.</p>
+
+  <h3>The SDAHU subset</h3>
+  <p>Phase 1 of the proposed research uses the SDAHU (Single-Duct Air Handling Unit) subset. Key specifications:</p>
+  <ul class="tight">
+    <li><strong>Building modeled</strong>: middle floor of the U.S. Department of Energy Large Office reference building (3 storeys, 5 zones: 1 interior, 4 perimeter)</li>
+    <li><strong>Floor area</strong>: 3,563 m² (38,353 ft²)</li>
+    <li><strong>System</strong>: single-duct variable-air-volume AHU with VFD-controlled supply and return fans, chilled-water cooling coil, and outdoor/return-air dampers</li>
+    <li><strong>Weather</strong>: Chicago, IL Typical Meteorological Year data for calendar year 2018</li>
+    <li><strong>Sample rate</strong>: 1-minute resolution; 525,540 rows per file</li>
+    <li><strong>Endpoints</strong>: 30 sensor points per file (air temperatures, airflows, damper positions and commands, valve positions and commands, fan speeds and powers, zone temperatures, occupancy flag)</li>
+    <li><strong>Schema</strong>: Brick Schema v1.2 graph accompanies the CSV files</li>
+  </ul>
+
+  <h3>Fault scenarios</h3>
+  <p>The dataset includes one fault-free baseline and twenty faulted scenarios across five fault families:</p>
+  <ul class="tight">
+    <li>Outdoor air damper stuck at 10%, 25%, 75%, and 100% open</li>
+    <li>Outdoor air temperature sensor bias of ±2°C and ±4°C</li>
+    <li>Supply air temperature sensor bias of ±2°C and ±4°C</li>
+    <li>Cooling coil valve stuck at 10%, 25%, 50%, and 75% open</li>
+    <li>Cooling coil valve leaking at 10%, 25%, 40%, and 50% leakage</li>
+  </ul>
+
+  <div class="callout warn">
+    <div class="label">Data quality finding</div>
+    <p>Verification by MD5 hash comparison reveals that <mark>8 of the 21 advertised files are byte-for-byte identical to one another within their fault families</mark>. The four <code>coi_leakage_*</code> files share a single hash; the four <code>oa_bias_*</code> files share another. The dataset effectively contains 15 distinct scenarios, not the advertised 21. This finding is independently corroborated by Deng et al. (2024), whose AFGCN model reports "persistent F11/F14 confusion across all tested models" on the SDAHU dataset—the same fault pairs identified as duplicates by our hash analysis. Transparent reporting of this finding constitutes a methodological contribution to the field, as published benchmarks have implicitly assumed the four leakage intensities and four OA-bias intensities are distinct.</p>
+  </div>
+
+  <h3>Rationale for using this dataset in Phase 1</h3>
+  <p>Three considerations support the selection of the LBNL SDAHU dataset for Phase 1 validation:</p>
+  <ol>
+    <li><strong>Ground-truth fault labels</strong> at every time step, permitting computation of precision, recall, and F1 against known ground truth. The TRU CAC deployment in Phase 2 will operate on unlabeled data; <mark class="key">labeled validation is therefore required in Phase 1</mark>.</li>
+    <li><strong>Widely used public benchmark</strong> with multiple published machine-learning comparisons (<mark>Tun 2021 at 98%</mark>, <mark>Islam 2024 at 99%</mark>, <mark>Prince 2025 at 97%</mark>, <mark>Deng 2024 AFGCN at 88%</mark>), providing direct numerical comparators for the proposed framework.</li>
+    <li><strong>Compact enough for rapid iteration</strong> (approximately 140 MB per file, 21 files total) without requiring high-performance computing resources.</li>
+  </ol>
+
+  <div class="takeaway">
+    <p>The dataset is the right testbed because it has <strong>ground-truth labels</strong> (for measurement), <strong>published ML benchmarks</strong> (for comparison), and the right structure to support our event-abstraction step.</p>
+  </div>
+</section>
+
+<section class="story alt" id="phase1">
+  <div class="section-num">08</div>
+  <h2>Phase 1: Validation on the LBNL FDD benchmark</h2>
+  <p class="deck">Phase 1 (April 15 – July 15, 2026) is where we build, test, and benchmark our four-step framework using the LBNL public dataset. This phase does not need TRU data, so we can start work immediately while data-access conversations with TRU Facilities are in progress.</p>
+
+  <div class="timeline">
+    <div class="ev">
+      <div class="date">APR 15 — MAY 31</div>
+      <div class="title">Step 1: Event abstraction</div>
+      <div class="desc">Develop threshold, PELT change-point, and ASHRAE Guideline 36 rule-based event abstraction. Validate on the fault-free baseline file. Produce XES event logs validated against the Brick Schema graph. Milestone: operational event-abstraction pipeline producing semantically meaningful events on the SDAHU benchmark.</div>
+    </div>
+    <div class="ev">
+      <div class="date">JUN 1 — JUN 30</div>
+      <div class="title">Step 2 and Step 3: Process discovery and conformance checking</div>
+      <div class="desc">Discover Petri nets via PM4Py inductive miner from fault-free traces. Replay all 14 distinct faulted scenarios via alignment-based conformance checking. Report fitness, precision, and alignment cost per fault. Milestone: process-mining fault-detection F1 metrics on the LBNL SDAHU dataset.</div>
+    </div>
+    <div class="ev">
+      <div class="date">JUL 1 — JUL 15</div>
+      <div class="title">Step 4 and Step 5: Machine learning baselines and hybrid configuration</div>
+      <div class="desc">Train Random Forest, Support Vector Machine, KNN, and 1D-CNN-LSTM classifiers on the same data, reproducing the approaches of Tun (2021), Islam (2024), and Prince (2025). Extract process-mining-derived features (fitness scores, deviation counts, alignment costs) and feed them to the same machine-learning classifiers. Conduct four-way comparison with cross-validation. Milestone: complete comparative evaluation report.</div>
+    </div>
+  </div>
+
+  <h3>Phase 1 deliverables</h3>
+  <p>By July 15, 2026, Phase 1 will produce:</p>
+  <ul class="tight">
+    <li>An open-source ProcessHeal pipeline released on GitHub (event abstraction layer, PM4Py discovery configuration, conformance-checking harness, and hybrid PM+ML implementation)</li>
+    <li>Quantitative results on LBNL SDAHU: process-mining-only F1, machine-learning-only F1, and hybrid F1, with direct comparison to the Deng et al. (2024) AFGCN benchmark of 88.09%</li>
+    <li>A reproducible evaluation harness implementing the framework of Frank et al. (2018)</li>
+    <li>Documented event-abstraction recipes for four LBNL HVAC equipment classes (AHU, VAV, chiller, boiler), with adaptation pathways for TRU equipment</li>
+    <li>Replicable documentation of the data-quality finding regarding identical SDAHU files</li>
+  </ul>
+
+  <div class="callout green">
+    <div class="label">Independence of Phase 1</div>
+    <p>If TRU data access cannot be secured, Phase 1 alone—<strong>a first application of process mining to a public HVAC FDD benchmark</strong>, with documented event-abstraction methodology and a four-way comparison against published machine-learning baselines—constitutes a sufficient contribution for submission to <mark class="key">ICPM 2026 or BPM 2026</mark>. The proposed work is structured such that <strong>no single dependency is critical to the overall research contribution</strong>.</p>
+  </div>
+</section>
+
+<section class="story" id="phase2">
+  <div class="section-num">09</div>
+  <h2>Phase 2: Deployment at TRU Campus Activity Centre</h2>
+  <p class="deck">Phase 2 (July 16 – September 15, 2026) takes the validated Phase 1 framework and applies it to real data from the Building Automation System at TRU's Campus Activity Centre. The deliverable is a prioritized report of detected faults, ranked by severity and tied to specific equipment — handed directly to TRU Facilities for use in their recommissioning planning.</p>
+
+  <h3>Why we chose the Campus Activity Centre (CAC) — not LCDES</h3>
+  <p>TRU's Low-Carbon District Energy System (LCDES) is the obvious institutional showpiece, but it is the wrong target for this project for three reasons:</p>
+  <ul class="tight">
+    <li>LCDES construction finishes in November 2026 — after our project ends</li>
+    <li>A brand-new system has no operating history to learn the expected Petri net from</li>
+    <li>No documented faults exist yet to validate detection against</li>
+  </ul>
+
+  <p>CAC is the right choice. Key facts from the SES Consulting Energy Study (May 2022):</p>
+  <ul class="tight">
+    <li><strong>Building</strong>: 7,041 m² (75,789 ft²), three storeys, constructed 1992 with 2012 additions</li>
+    <li><strong>Use mix</strong>: student union, bookstore, classrooms, offices, conference centre, food services</li>
+    <li><strong>Baseline EUI (2017–2021)</strong>: 897 MJ/m² (637 electricity + 260 natural gas); annual energy cost approximately $108,739</li>
+    <li><strong>HVAC equipment</strong>: AHU-1 (single-duct VAV with chilled-water cooling coil and hydronic heating coil); chiller with cooling tower; three condensing boilers (B-1, B-2, B-4, installed 2015); five rooftop units (2001 vintage, end-of-life per the 2022 study); HRV-1 and HRV-2 supplying floor 3 via fan coils FC-1 through FC-9</li>
+    <li><strong>BAS migration</strong>: Siemens Insight to Automated Logic, conducted during the 2021 Fortis Bundle A Cycle 1 implementation</li>
+    <li><strong>Significant finding</strong>: <mark>No full commissioning of the migrated BAS has been performed</mark> since the 2021 migration, per the 2022 SES Consulting study. Real, undocumented control-sequence deviations are very likely operating below the alarm threshold under current operations.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="label">Suitability of CAC as a deployment target</div>
+    <p>A 75,000 ft² commercial-mixed-use building with mature HVAC equipment, a recent BAS migration, <strong>no post-migration commissioning</strong>, and active connection plans to the LCDES district energy system represents the conditions under which <mark class="key">undetected behavior-based faults are most likely to accumulate</mark>. These are the operating conditions in which the proposed framework's discovery-driven diagnostic approach is most likely to surface deviations that current methods have not identified.</p>
+  </div>
+
+  <h3>How we will get the data</h3>
+  <p>The BAS currently running CAC (Automated Logic WebCTRL) has a built-in tool for exporting historical trend data as CSV files. Our plan:</p>
+  <ol>
+    <li>Through mentors Dr. Aighobahi and Dr. Sharma, get an introduction to TRU Facilities</li>
+    <li>Submit a one-page data-needs document asking for 12 months of historical data at one-minute resolution from the AHU, the chiller, the cooling tower, the boilers, and the VAV box for the room we focus on</li>
+    <li>Request, at the same time: the BAS alarm log for the same 12-month period, and the Facilities work-order history for HVAC equipment</li>
+    <li>Sign an informal data-sharing agreement (no human-subjects research is involved — we are only requesting sensor data)</li>
+    <li>Apply the Phase 1 framework to the data</li>
+  </ol>
+
+  <h3>Phase 2 timeline</h3>
+  <div class="timeline">
+    <div class="ev">
+      <div class="date">JUL 16 — AUG 5</div>
+      <div class="title">Event abstraction on TRU data</div>
+      <div class="desc">Adapt the Phase 1 event-abstraction layer to CAC's specific sensor naming conventions. Validate the emitted events against operator knowledge of the building's control logic.</div>
+    </div>
+    <div class="ev">
+      <div class="date">AUG 6 — AUG 15</div>
+      <div class="title">Process discovery for CAC</div>
+      <div class="desc">Discover the Petri net from periods identified by Facilities as nominally operating (typically shoulder-season weeks). Cross-validate the discovered structure against the documented ASHRAE Guideline 36 sequences and the SES Consulting 2022 study.</div>
+    </div>
+    <div class="ev">
+      <div class="date">AUG 16 — AUG 31</div>
+      <div class="title">Conformance checking</div>
+      <div class="desc">Replay 12 months of CAC operational data against the discovered Petri net. Rank deviations by alignment cost, persistence, and impact. Localize each deviation to specific sub-equipment.</div>
+    </div>
+    <div class="ev">
+      <div class="date">SEP 1 — SEP 15</div>
+      <div class="title">Validation and report production</div>
+      <div class="desc">Cross-check each significant deviation against the BMS alarm log and the Facilities work-order history. Conduct brief operator interviews regarding deviations not present in either log. Produce the final process-deviation report.</div>
+    </div>
+  </div>
+
+  <h3>Phase 2 deliverable</h3>
+  <p>By September 15, 2026, the project will deliver a <strong class="key">recommissioning-prioritization report to TRU Facilities</strong> listing the principal process deviations identified across 12 months of CAC operation. Each entry is <mark>ranked by alignment cost, localized to specific sub-equipment, and accompanied by recommended diagnostic actions</mark>. The format and content of this report correspond to the type of analysis funded under <mark class="key">BC Hydro's Continuous Optimization program</mark> for BC commercial buildings of equivalent size.</p>
+
+  <div class="takeaway">
+    <p>Phase 2 produces a real deliverable to a real building. <strong>This is not a benchmark exercise</strong> — it's a recommissioning report that TRU Facilities can act on.</p>
+  </div>
+</section>
+
+<section class="story alt" id="om1325">
+  <div class="section-num">10</div>
+  <h2>Case study: diagnosing an inadequately cooled TRU classroom</h2>
+  <p class="deck">To make ProcessHeal concrete, we walk through what the framework would do for a typical TRU complaint. The example classroom and equipment are kept generic so the walkthrough applies to any room with a similar problem — the methodology is the same regardless of which specific room is involved.</p>
+
+  <div class="callout rose">
+    <div class="label">The scenario</div>
+    <p>A classroom in one of TRU's buildings — call it <strong>"Classroom X"</strong> — is served by an Air Handling Unit (AHU) in the mechanical room and by a VAV box (Variable Air Volume box, the small unit that controls how much cool air reaches that specific room). During occupied summer hours (Monday–Friday, 08:00–18:00), the room temperature regularly reaches <mark>75–77°F</mark> even though the cooling setpoint is <mark>72°F</mark>. Multiple instructor complaints have been logged. Facilities staff have already checked the obvious things: <strong>the thermostat reads correctly, the supply fan is running, the cooling valve appears to modulate</strong>. Other rooms served by the same AHU are operating normally — so the AHU itself is probably not the problem.</p>
+    <p>The cause is hidden somewhere downstream of routine inspection. This section walks through what ProcessHeal would tell Facilities — and why current methods cannot.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">CONTEXT</span>
+    <h4>Why current methods would not solve this</h4>
+    <p>A machine-learning classifier would look at the classroom data and output something like <em>"anomaly detected, probability 0.81"</em> — accurate, but useless to a maintenance technician who needs to know <strong>which component to inspect</strong>. A rule-based system would only catch this if an engineer had already written a rule like "if room temperature exceeds setpoint by 3°F for two hours, flag this fault" — but that rule tells you a fault exists, not what is causing it. Facilities has already ruled out the obvious physical causes. The actual problem is hidden somewhere deeper in the control chain.</p>
+    <p>ProcessHeal works differently: it <strong>discovers the expected control sequence from operating data</strong>, then pinpoints exactly which step in that sequence is failing. The next five steps show how.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">STEP 1</span>
+    <h4>Pull six months of BAS data for the classroom</h4>
+    <p>From the building's BAS, we export six months of historical data at one-minute resolution covering the cooling season. This includes data from three sources: <strong>the classroom</strong> itself (room temperature, room setpoint), <strong>the AHU that serves it</strong> (supply air temperature, outdoor air temperature, mixed air temperature, fan status, OA damper position, cooling and heating valve commands and measured positions), and <strong>the VAV box for the room</strong> (damper command, damper position, airflow rate). About 21 different sensor channels in total, producing roughly 250,000 rows of data per channel.</p>
+    <div class="step-out">Output: raw CSV file, approximately 250 MB, 250,000 rows × 21 sensor channels</div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">STEP 2</span>
+    <h4>Convert the data into events (event abstraction)</h4>
+    <p>The continuous data gets converted into discrete events by the event-abstraction layer. Each event has a clear, named meaning that an operator can understand. Here is an excerpt from a representative hot summer day at Classroom X (the full log contains thousands of events):</p>
+    <div class="step-out">07:00:00  system_started                  [system turns on for the day]
+07:00:00  supply_fan_on                   [supply fan running at 85% speed]
+07:14:30  cooling_active                  [cooling valve opened to 18%]
+08:32:00  zone_temp_exceeds_setpoint      [room hits 74.1°F vs 72°F setpoint]
+08:32:30  vav_damper_command_increase     [VAV damper commanded from 40% → 75%]
+08:32:45  vav_damper_position_change      [VAV damper actual position: 40% → 46%]
+08:32:45  damper_command_mismatch         [gap between command and position = 29%]
+12:10:00  cooling_active_continues        [room still at 76.2°F, setpoint 72°F]
+12:10:00  damper_command_mismatch         [problem persisting for 3h 37m]
+17:50:00  setpoint_deviation_extended     [room overheated for 9h 18m today]</div>
+    <p>An anomaly is already visible in the event log: at 08:32, the VAV damper is <strong>commanded</strong> to open to 75%, but its <strong>actual measured position</strong> only reaches 46%. That gap persists. The <code>damper_command_mismatch</code> event keeps firing throughout the day. This is exactly the kind of pattern event abstraction is designed to make visible — and it would be hidden in the raw continuous data.</p>
+  </div>
+
+  <div class="step green">
+    <span class="step-num">STEP 3</span>
+    <h4>Discover the expected control sequence (Petri net) from healthy periods</h4>
+    <p>Now we run the PM4Py library's discovery algorithm on event logs from periods when Facilities reports the classroom was working normally (typically fall or spring). We can also include logs from other rooms served by the same AHU that are currently operating correctly — they have the same expected behavior.</p>
+    <p>The discovered Petri net captures the AHU's expected control sequence, which matches what ASHRAE Guideline 36 prescribes:</p>
+    <ul class="tight" style="font-size:14.5px">
+      <li><strong>State A — Unoccupied</strong>: system off, valves closed, dampers closed</li>
+      <li><strong>State B — Mechanical cooling required</strong>: outdoor temperature above 60°F; cooling valve modulates; OA damper at 10% minimum</li>
+      <li><strong>State C — Cooling delivered to room</strong>: cooling is active, VAV damper opens, room temperature starts decreasing within five minutes</li>
+      <li><strong>State D — Room at setpoint</strong>: cooling continues at reduced airflow; room temperature stays at setpoint</li>
+    </ul>
+    <p>Critically, the discovered Petri net captures a hidden rule that no one wrote down: <strong>when the system enters State C, the VAV damper's measured position should match its commanded position within 5%, within 30 seconds.</strong> This rule was not entered by hand. It emerged automatically from the training data because, in every healthy room we trained on, that is how the damper actually behaves.</p>
+    <div class="step-out green">Discovered Petri net: 4 states, 6 transitions, fitness 0.94 on healthy reference period
+Key hidden rule: VAV damper measured position should match commanded position (within ±5%, within 30 seconds)</div>
+  </div>
+
+  <div class="step warn">
+    <span class="step-num">STEP 4</span>
+    <h4>Run conformance checking on the recent operating data</h4>
+    <p>Now we take the six months of data from the misbehaving Classroom X and replay it against the discovered Petri net. The conformance-check algorithm calculates how closely the observed operation matches the expected operation, and reports any specific violations:</p>
+    <div class="step-out warn">CONFORMANCE CHECK RESULTS — Classroom X, May 1 – Oct 31
+
+Fitness:        0.61   (much of the data does not match expected behavior)
+Precision:      0.84
+Alignment cost: 487
+
+LOCALIZED VIOLATION (accounts for 87% of all conformance failures):
+  Step T3 — moving from "cooling required" to "cooling delivered to room"
+  Expected: VAV damper position should match command (±5%, within 30 seconds)
+  Observed: VAV damper position lags command by 29% on average
+  Persistence: 92% of cooling-required hours over the past 6 months
+  Localized equipment: the VAV damper actuator serving Classroom X</div>
+    <p>The conformance check has identified, in formal terms, what was hidden in six months of data: <strong class="key">the VAV damper for Classroom X is being commanded to open further than it actually physically opens</strong>. Even though the AHU is producing plenty of cold air at the correct temperature, <mark class="key">not enough of that air reaches Classroom X because the VAV damper is mechanically restricted</mark>.</p>
+  </div>
+
+  <div class="step burgundy">
+    <span class="step-num">STEP 5</span>
+    <h4>Translate the result into a diagnostic report for Facilities</h4>
+    <p>Finally, the conformance check result is presented as a plain-English diagnostic report that a maintenance technician can act on:</p>
+    <div class="step-out burgundy">DIAGNOSIS — Classroom X is not cooling adequately
+
+Equipment:        VAV damper actuator for Classroom X
+Issue:            The damper's measured position lags its commanded position
+                  by 29% on average — it does not open as far as it is told to.
+Persistence:      Problem occurs in 92% of cooling-required hours over 6 months
+Impact:           Room temperature averages 4.1°F above the cooling setpoint
+                  during occupied summer hours
+
+What the control sequence expects vs what is happening:
+   Expected: when commanded to 75% open, damper opens to 75% (±5%) within 30s
+   Observed: when commanded to 75% open, damper only reaches 46%
+
+Process-mining alignment cost: 487 (vs. expected ceiling of 0.94 in healthy rooms)
+
+RECOMMENDED ACTIONS:
+1. Physically inspect the VAV damper actuator and linkage for mechanical
+   binding, debris, or calibration drift
+2. Verify the actuator's stroke setting matches the design specification
+3. Send a full-stroke command from the BAS and observe whether the damper
+   actually moves the full distance
+4. If a mechanical issue is found: replace the actuator
+5. If the issue is electrical or control-related: re-commission the
+   actuator's endpoints
+
+Other rooms served by the same AHU: none show this violation.
+The AHU itself is operating correctly. The problem is localized to
+the VAV terminal serving this specific classroom.</div>
+    <p>The diagnostic output identifies <strong class="key">a specific component, a specific fault mode, a measurable quantitative deviation, and a clear list of actions</strong> the technician can take. This is the kind of output a maintenance technician can directly use — fundamentally different from a probability score or a generic fault alert.</p>
+  </div>
+
+  <h3>How the three approaches handle the same problem</h3>
+  <div class="comparison">
+    <div class="col lose">
+      <div class="col-sub">Machine learning</div>
+      <h4>"Anomaly detected, probability 0.81"</h4>
+      <p>Confirms a fault exists. Doesn't tell you what, where, or how to fix it. Facilities already knew the room was hot — this doesn't advance the investigation.</p>
+    </div>
+    <div class="col lose">
+      <div class="col-sub">Rule-based system</div>
+      <h4>"Generic comfort fault — no specific rule matched"</h4>
+      <p>The seven Pritoni et al. (2022) correction rules don't include "VAV damper actuator restricted." The system either misses the fault or flags it generically with no actionable detail.</p>
+    </div>
+    <div class="col win">
+      <div class="col-sub">ProcessHeal</div>
+      <h4>"VAV damper actuator for this room: position lags command by 29% across 92% of cooling hours. Inspect actuator linkage."</h4>
+      <p>Identifies the equipment, the fault mode, a quantitative measure, and the next action. A technician can walk to the mechanical space and start checking the actuator immediately.</p>
+    </div>
+  </div>
+
+  <h3>The key insight — why this works</h3>
+  <p>The Petri net captured a rule that nobody hand-coded: <em>"the VAV damper's measured position must match its commanded position"</em>. This rule emerged automatically from the training data because, in healthy rooms, that is how the system actually behaves. When a misbehaving room violates this discovered rule, conformance checking catches it — <strong class="key">without anyone needing to write a rule called "stuck VAV damper"</strong>.</p>
+  <p>This is what we mean by "discovery-driven diagnosis": <mark class="key">the framework extracts hidden rules from healthy operating data, instead of relying on engineers to anticipate every possible fault in advance</mark>. That is why it can catch faults that ML doesn't have training labels for and that rule-based systems don't have rules for.</p>
+
+  <div class="takeaway">
+    <p>ProcessHeal didn't need anyone to write a rule for "stuck VAV damper." It <strong>discovered the rule "measured position must match commanded position" automatically</strong> from healthy data. Any deviation from any discovered rule gets flagged the same way — even faults nobody anticipated.</p>
+  </div>
+</section>
+
+<section class="story" id="comparison">
+  <div class="section-num">11</div>
+  <h2>Methodological comparison with existing approaches</h2>
+  <p class="deck">Our framework differs from existing methods in several specific ways. The classroom case study above illustrates each of these differences concretely.</p>
+
+  <table class="compare">
+    <thead>
+      <tr><th>What matters</th><th>Machine learning</th><th>Rule-based system</th><th>ProcessHeal</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>What the output looks like</td><td>A single number (probability)</td><td>"Matched rule X" or "no rule matched"</td><td>A clear report showing which step failed and where</td></tr>
+      <tr><td>Can you understand why?</td><td>Only by adding extra tools (SHAP/LIME)</td><td>Yes (the rule itself explains)</td><td>Yes (the Petri net diagram explains)</td></tr>
+      <tr><td>Can it find new types of faults?</td><td>No — must have seen them in training data</td><td>No — needs a rule for each fault type</td><td>Yes — any deviation from expected gets flagged</td></tr>
+      <tr><td>How much labeled fault data is needed?</td><td>A lot — per fault type</td><td>None for detection; rules are written manually</td><td>None for discovery; some for evaluation only</td></tr>
+      <tr><td>Will it work in a different building?</td><td>Often poorly — accuracy can drop below 55%</td><td>Only if the same rules apply to that building</td><td>Yes — we re-learn the Petri net for the new building</td></tr>
+      <tr><td>For the classroom example</td><td>"Anomaly P = 0.81"</td><td>"No correction rule matched"</td><td>"VAV damper actuator lags command by 29%"</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The bigger conceptual difference</h3>
+  <p>Both machine learning and rule-based methods ask the same kind of question: <em>"is this an example of fault X?"</em> — where X has to be a fault someone already thought about. ML learns X from training data labels. Rule-based learns X from expert-written rules. <strong>Either way, the system can only find faults somebody already anticipated.</strong></p>
+  <p>ProcessHeal asks a different question: <strong class="key">"is the system following the expected sequence right now?"</strong> This question doesn't require knowing the fault types in advance. It only requires knowing what the healthy sequence looks like. <strong class="key">Any deviation from the healthy sequence gets flagged — including faults nobody anticipated</strong>.</p>
+  <p>That is the structural advantage. Many HVAC faults are unusual combinations or rare equipment issues that no one wrote a rule for. ML can't detect them either because no training data exists. <mark class="key">ProcessHeal catches them because they are simply "different from healthy" — and that is all the framework needs to know</mark>.</p>
+
+  <div class="callout green">
+    <div class="label">The bottom line</div>
+    <p><strong class="key">Traditional methods catch faults somebody anticipated.</strong> ProcessHeal catches <strong class="key">any deviation from the discovered expected sequence</strong> — including faults nobody anticipated. This is exactly why it is well-suited to behavior-based HVAC faults, which Crowe et al. (2023) showed are the most common kind.</p>
+  </div>
+</section>
+
+<section class="story alt" id="impact">
+  <div class="section-num">12</div>
+  <h2>Anticipated impact</h2>
+  <p class="deck">The proposed research will produce both a research contribution suitable for publication at international process-mining venues and a deployable diagnostic report applicable to operational HVAC management at TRU.</p>
+
+  <h3>TRU Campus Activity Centre deliverable</h3>
+  <p>By September 15, 2026, we will hand TRU Facilities a <strong>recommissioning-prioritization report</strong> listing the main process deviations found in 12 months of CAC operation. Each entry will be ranked by severity, tied to specific equipment, and accompanied by recommended actions — in the same format shown in the Classroom X case study in Section 10.</p>
+  <p>The format and content of this deliverable correspond to the type of recommissioning analysis funded under <strong class="key">BC Hydro's Continuous Optimization (C-Op) program</strong> for British Columbia commercial buildings of equivalent size. The C-Op program is restricted to buildings of <mark>40,000 ft² and above</mark> (CAC at <mark>75,789 ft² qualifies</mark>), reports <mark>5.7% median energy cost savings with a 1.7-year simple payback</mark>, and explicitly employs fault detection and diagnostics software as a core element of its recommissioning workflow.</p>
+
+  <h3>Protection of LCDES capital investment</h3>
+  <p>TRU's <mark>$45M Low-Carbon District Energy System</mark>—part of a broader <mark>$50M partnership between Creative Energy and the Canada Infrastructure Bank</mark> announced in June 2025—will connect <mark>13 buildings in its Phase 1 implementation, including the CAC</mark>. The system reaches substantial completion in November 2026. <strong class="key">The proposed diagnostic framework directly supports the operational value of this capital investment</strong> by surfacing control deviations that would otherwise silently reduce the efficiency of the new heating regime.</p>
+
+  <h3>Research deliverables</h3>
+  <ul class="tight">
+    <li>Conference paper for the International Conference on Process Mining (ICPM 2026) or the International Conference on Business Process Management (BPM 2026)</li>
+    <li>Open-source release of the ProcessHeal framework on GitHub, including the event-abstraction layer, the PM4Py-based discovery and conformance pipeline, and the evaluation harness</li>
+    <li>Final report deposited in TRUSpace, TRU's institutional repository, for permanent open access</li>
+    <li>Presentation at the TRU SUPER 2026 undergraduate research showcase</li>
+    <li>Documented data-quality finding regarding the LBNL FDD dataset, replicable by independent researchers via a single hash-verification command</li>
+  </ul>
+
+  <h3>Trajectory beyond the UREAP scope</h3>
+  <p>The framework is named ProcessHeal in anticipation of the longer-term trajectory: <strong class="key">the diagnostic layer developed in this project provides the prerequisite substrate for future automated correction of process deviations</strong>. The LBNL Granderson team's correction algorithms (Pritoni et al. 2022) encode seven specific corrective actions for seven anticipated fault types. A diagnostic substrate that discovers fault structure from data could in principle support an <strong>open-ended set of corrective actions</strong>, advancing the field from "fault detection" toward "self-healing building systems." This trajectory is outside the scope of the proposed UREAP project but is enabled by the diagnostic foundation it establishes.</p>
+
+  <div class="takeaway">
+    <p>The UREAP project produces three things at once: a <strong>publishable benchmark result</strong>, a <strong>recommissioning report for TRU Facilities</strong>, and the <strong>diagnostic foundation</strong> required for future self-healing building systems.</p>
+  </div>
+</section>
+
+<section class="story" id="faq">
+  <div class="section-num">13</div>
+  <h2>Anticipated questions</h2>
+  <p class="deck">These are the questions a reviewer or mentor is most likely to ask. We have prepared clear answers for each.</p>
+
+  <div class="faq-item">
+    <h4>Isn't this just a continuation of Pritoni et al. (2022) and the LBNL fault-correction work?</h4>
+    <p><strong>No — the approach is fundamentally different.</strong> Pritoni et al. (2022) wrote <mark>seven specific correction rules for seven anticipated fault types</mark> (schedules, manual overrides, setpoint setback, control hunting, rogue zone, AHU pressure reset, AHU temperature reset). Each rule is hand-coded if-then logic addressing one fault. <strong class="key">ProcessHeal doesn't code any fault-specific rule. It discovers the expected control sequence from data and flags any deviation, whatever the cause.</strong> The two approaches are complementary, not competing: the Pritoni correction system could use ProcessHeal's diagnostic output as input — allowing corrections to be applied to many fault types, not just the seven pre-coded ones.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Has anyone used process mining for building HVAC before?</h4>
+    <p><strong class="key">No — and we can prove this from five independent sources.</strong> (1) Bi et al. (2024) reviewed 211 AI-based HVAC fault-detection papers; process mining is not in their list of methods. (2) Akhramovich et al. (2024) reviewed 47 papers using process mining for Industry 4.0; HVAC is not among the application domains. (3) Brzychczy et al. (2025) reviewed 36 papers using process mining on sensor data; HVAC is absent. (4) De Luzi et al. (2025) reviewed 93 papers connecting process mining with IoT; buildings are essentially absent. (5) Granderson et al. (2017) classified the 14 leading HVAC fault-detection software products; process mining is not even a category. <strong>Five independent sources, same finding.</strong></p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Will the discovered Petri net be too complex for operators to read?</h4>
+    <p>No. The complexity depends on how we define events. We deliberately keep our event abstraction <strong>coarse</strong>, emitting only control-significant events (like "cooling started" or "command-position mismatch") rather than every minute-by-minute sensor reading. <strong class="key">The expected Petri net for a single AHU has roughly 4 to 10 states and 6 to 15 transitions</strong> — small enough that a facility operator can read it directly. This matches the size of Petri nets reported by Vitale et al. (2025a) for manufacturing and Moradbeikie et al. (2025) for pasteurization, both of which were operator-readable.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>How does the framework handle noisy HVAC sensor data?</h4>
+    <p><strong>Two layers of protection.</strong> First, the event-abstraction layer uses <mark>hysteresis filters and minimum-duration thresholds</mark> — a single noisy reading does not generate an event. Second, the hybrid PM+ML configuration (RQ4) uses machine learning downstream of conformance checking to filter out violations that are not physically meaningful. Vitale et al. (2025b) showed this hybrid handles noise much better than conformance checking alone: <mark class="key">F1 of 88-97% with the hybrid versus 19-79% without it, across four datasets</mark>.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>What if there is no clearly fault-free period in the building's history?</h4>
+    <p><strong>Three options exist.</strong> (1) Use <mark>shoulder seasons (April, October)</mark>, when heating and cooling demands are both light and the system tends to operate closer to its design. (2) Use the period right after a documented commissioning event in the work-order log. (3) Use data from a similar room or building that we know is operating correctly. For Phase 1, the LBNL dataset provides simulated fault-free data. For Phase 2 at TRU, we will combine all three sources.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Why use process mining instead of a deep learning approach like a transformer?</h4>
+    <p><strong>Three reasons.</strong> First, process mining produces a <mark class="key">visual, inspectable diagram</mark> — the Petri net — that a facility operator can read directly. A trained neural network produces only weights, which require additional explanation tools to interpret. Second, <mark class="key">process mining does not need labeled fault data</mark> for the discovery step. It only needs healthy reference data. Supervised neural networks need labeled examples for every fault type they want to detect. Third, the discovered Petri net captures hidden <strong>structural rules</strong> (like "the heating valve and cooling valve cannot both be open at the same time"). Neural networks learn statistical patterns, not structural rules. For the stuck-damper case, the rule "measured position should match commanded position" is encoded directly in the Petri net — not learned as a fuzzy correlation that someone has to interpret afterwards.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>How will the framework work in Kamloops if it was trained on Chicago weather?</h4>
+    <p>The <strong>structure</strong> of the Petri net should stay the same in both climates, because both LBNL Chicago and TRU Kamloops AHUs follow the same ASHRAE Guideline 36 control sequence. What changes is <strong>how much time the system spends in each state</strong>: <mark>Kamloops's dry, mild climate spends much more time in economizer (free-cooling) mode than Chicago's humid climate does</mark>. This climate difference is actually a quantifiable side benefit of our project: we can discover the Petri net from LBNL data and again from TRU data, and <strong class="key">measure how the operating-mode frequencies shift between climates — turning a potential confound into a useful side finding</strong>.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>What if TRU Facilities won't share BAS data?</h4>
+    <p>Phase 1 (LBNL benchmark) is <strong class="key">fully independent of TRU data</strong> and produces a publishable result on its own. Phase 2 (TRU deployment) would substantially strengthen the project if it happens, but the project does not depend on it. <mark>No single dependency is critical</mark>; if TRU data does not come through, Phase 2 becomes future work and Phase 1 stands as the main contribution.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>What comes after this project?</h4>
+    <p>The diagnostic capability built in this project is the foundation for <strong>future automated correction</strong> of HVAC faults. The LBNL Granderson team's current correction work handles seven anticipated fault types through hand-written rules. A diagnostic system that discovers fault structure from data could in principle <mark class="key">support correction for many more fault types automatically</mark>. That trajectory — from fault detection toward "self-healing buildings" — is appropriate for graduate research and is enabled by what we build in this UREAP project.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <h4>ProcessHeal — UREAP 2026</h4>
+    <p>A process mining framework for building HVAC fault detection and diagnosis. Validated on LBNL FDD as benchmark testbed; deployed on TRU's Campus Activity Centre.</p>
+    <div class="links">
+      <a href="ProcessHeal_Literature_Review.html">Literature review site</a>
+      <a href="ProcessHeal_Paper_by_Paper_Review.md">Paper-by-paper review</a>
+      <a href="ProcessHeal_Comprehensive_Literature_Review.md">Comprehensive review</a>
+      <a href="ProcessHeal_LBNL_to_TRU_Feasibility_Research.md">Feasibility analysis</a>
+      <a href="SDAHU_Dataset_Deep_Analysis.md">Dataset deep-dive</a>
+      <a href="sdahu_explorer.html">Dataset explorer</a>
+    </div>
+    <div class="meta-line">
+      Yassh Singh · Mentors: Dr. Anthony Aighobahi, Dr. Mridula Sharma · Thompson Rivers University
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
